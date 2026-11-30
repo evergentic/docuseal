@@ -25,7 +25,7 @@ module DocuSeal
 
     config.active_storage.routes_prefix = ''
 
-    config.active_storage.draw_routes = ENV['MULTITENANT'] != 'true'
+    config.active_storage.draw_routes = false
 
     config.active_storage.analyzers = []
 
@@ -38,6 +38,18 @@ module DocuSeal
       text/javascript
       application/ecmascript
       text/ecmascript
+      application/x-javascript
+      application/x-ecmascript
+      text/x-javascript
+      text/x-ecmascript
+      text/jscript
+      text/livescript
+      text/javascript1.0
+      text/javascript1.1
+      text/javascript1.2
+      text/javascript1.3
+      text/javascript1.4
+      text/javascript1.5
       application/wasm
     ]
 
@@ -49,6 +61,10 @@ module DocuSeal
 
     config.content_security_policy_nonce_generator = ->(_) { SecureRandom.base64(16) }
     config.content_security_policy_nonce_directives = %w[script-src]
+
+    # Evergentic: deny powerful browser features by default (camera stays same-origin for photo/image fields).
+    config.action_dispatch.default_headers['Permissions-Policy'] =
+      'camera=(self), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), '       'magnetometer=(), gyroscope=(), accelerometer=(), browsing-topics=()'
 
     config.action_view.frozen_string_literal = true
 
