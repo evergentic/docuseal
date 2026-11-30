@@ -51,8 +51,10 @@ module DocuSeal
     config.content_security_policy_nonce_directives = %w[script-src]
 
     # Evergentic: deny powerful browser features by default (camera stays same-origin for photo/image fields).
-    config.action_dispatch.default_headers['Permissions-Policy'] =
-      'camera=(self), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), '       'magnetometer=(), gyroscope=(), accelerometer=(), browsing-topics=()'
+    config.action_dispatch.default_headers['Permissions-Policy'] = [
+      'camera=(self)', 'microphone=()', 'geolocation=()', 'payment=()', 'usb=()', 'serial=()',
+      'bluetooth=()', 'magnetometer=()', 'gyroscope=()', 'accelerometer=()', 'browsing-topics=()'
+    ].join(', ')
 
     config.action_view.frozen_string_literal = true
 
