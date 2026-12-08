@@ -170,6 +170,12 @@ class ApplicationController < ActionController::Base
       policy.frame_src :self
       policy.worker_src :self, :blob
       policy.connect_src :self
+      # Directives with no default-src fallback (ZAP 10055). frame-ancestors matches the
+      # existing X-Frame-Options: SAMEORIGIN. form-action keeps the Entra sign-in host
+      # because App Service auth can redirect a same-origin form post (e.g. sign-out) there.
+      policy.base_uri :self
+      policy.form_action :self, 'https://login.microsoftonline.com'
+      policy.frame_ancestors :self
 
       policy.directives['connect-src'] << 'ws:' if Rails.env.development?
     end
